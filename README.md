@@ -1,93 +1,121 @@
-# compsci-216-ds-project
+# Hospital Quality Metrics Analysis
 
+A data science project analyzing the relationship between emergency department wait times and patient mortality rates across US hospitals using CMS hospital quality data.
 
+## Overview
 
-## Getting started
+This project investigates whether there is a correlation between emergency department (ED) wait times and patient death rates for various conditions including heart attacks, CABG surgery, COPD, heart failure, pneumonia, and stroke. The analysis includes regional comparisons across the United States and employs linear regression modeling to assess potential relationships.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Dataset
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+The analysis uses two primary datasets from the Centers for Medicare & Medicaid Services (CMS):
 
-## Add your files
+- **Timely and Effective Care - Hospital**: Contains metrics on hospital quality of care, including emergency department wait times
+- **Complications and Deaths - Hospital**: Contains mortality rates for various conditions and procedures
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Both datasets are located in the `hospitals_current_data/` directory.
 
-```
-cd existing_repo
-git remote add origin https://gitlab.oit.duke.edu/jfr29/compsci-216-ds-project.git
-git branch -M main
-git push -uf origin main
-```
+## Key Features
 
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.oit.duke.edu/jfr29/compsci-216-ds-project/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **Data Integration**: Combines multiple CMS datasets by facility ID
+- **Death Rate Analysis**: Calculates and analyzes death rates across six major conditions:
+  - Heart attack patients
+  - CABG surgery patients
+  - COPD patients
+  - Heart failure patients
+  - Pneumonia patients
+  - Stroke patients
+- **Regional Analysis**: Groups hospitals by US geographic regions (Northeast, Southeast, Midwest, Southwest, West)
+- **Regression Modeling**: Linear regression analysis to test correlation between wait times and mortality
+- **Visualization**: Comprehensive plots showing regional trends and condition-specific correlations
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+### Prerequisites
+
+- Python 3.x
+- Jupyter Notebook or JupyterLab
+
+### Required Libraries
+
+```bash
+pip install pandas numpy seaborn matplotlib scikit-learn
+```
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+1. Clone this repository:
+```bash
+git clone https://github.com/luisamantilla/ed-wait-time-vs-mortality.git
+cd ed-wait-time-vs-mortality
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+2. Open the Jupyter notebook:
+```bash
+jupyter notebook hospital-data-analysis.ipynb
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+3. Run all cells to reproduce the analysis
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Analysis Results
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+The regression analysis reveals:
+- **R² Score**: 0.097 (approximately 10% of variance explained)
+- **Interpretation**: Weak correlation between ED wait times and death rates
+- **Regional Variations**: Different regions show varying average death rates and wait times
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+The analysis suggests that while there is a statistically measurable relationship, emergency department wait times alone are not a strong predictor of patient mortality rates. Other factors likely play more significant roles in patient outcomes.
+
+## Project Structure
+
+```
+compsci-216-ds-project/
+├── README.md
+├── hospital-data-analysis.ipynb    # Main analysis notebook
+└── hospitals_current_data/
+    ├── Timely_and_Effective_Care-Hospital.csv
+    └── Complications_and_Deaths-Hospital.csv
+```
+
+## Collaborators
+
+This project was completed as part of CompSci 216 (Data Science) at Duke University.
+
+**Team Members:**
+- Luisa Mantilla - [@luisamantilla](https://github.com/luisamantilla)
+- Jack Regan - jfr29@duke.edu
+- Maya Melese - mtm88@duke.edu
+
+## Methodology
+
+1. **Data Loading**: Import CMS hospital quality datasets
+2. **Data Cleaning**: Standardize facility IDs, remove invalid entries, handle missing values
+3. **Feature Engineering**: Calculate death rates from scores and denominators
+4. **Data Transformation**: Pivot death rate data by condition type
+5. **Regional Mapping**: Classify hospitals by US geographic region
+6. **Statistical Analysis**: Train/test split (30/70), linear regression modeling
+7. **Visualization**: Generate regional comparisons and correlation plots
+
+## Limitations
+
+- The linear regression model shows relatively low predictive power (R² = 0.097)
+- Significant data loss occurs when removing facilities with missing values (from 4,591 to 863 facilities)
+- Analysis does not account for hospital size, patient volume, or case complexity
+- Correlation does not imply causation
+
+## Future Work
+
+Potential extensions of this analysis could include:
+- Polynomial or non-linear regression models
+- Additional variables such as hospital ratings, staff-to-patient ratios, or facility size
+- Time-series analysis to track changes over multiple years
+- Machine learning approaches (random forests, gradient boosting) for better predictions
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project is available for educational and research purposes.
+
+## Acknowledgments
+
+- Data provided by the Centers for Medicare & Medicaid Services (CMS)
+- Course: CompSci 216 - Data Science, Duke University
